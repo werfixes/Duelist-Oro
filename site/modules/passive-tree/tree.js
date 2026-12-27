@@ -133,6 +133,10 @@ function calculate(){
 }
 function render(){
   const a=acts[stage], r=route[selected-1];
+  if(!custom){
+    $('level').value=a.level;
+    $('quests').value=a.bonus/2;
+  }
   [...$('acts').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));
   $('theme').textContent=names[stage];
   $('stage').textContent=a.name+' · №'+start()+'–'+a.end+' · план до рівня '+a.level;
@@ -170,7 +174,6 @@ acts.forEach((a,i)=>{
   b.innerHTML=a.name+'<span>до '+a.level+' рів. · '+a.end+'</span>';
   b.onclick=()=>{
     stage=i;mode='Act';
-    if(!custom){$('level').value=a.level;$('quests').value=a.bonus/2}
     selected=done+1>=start() && done+1<=end()?done+1:start();
     render();fit();
   };
@@ -187,8 +190,6 @@ $('resume').onclick=()=>selectNode(done+1);
 $('take').onclick=()=>mark(selected<=done?selected-1:selected);
 $('undo').onclick=()=>mark(done-1);
 stage=stageOf(selected);
-$('level').value=acts[stage].level;
-$('quests').value=acts[stage].bonus/2;
 $('extra').value=0;
 for(const id of ['level','quests','extra'])$(id).oninput=()=>{custom=true;calculate()};
 render();fit();
