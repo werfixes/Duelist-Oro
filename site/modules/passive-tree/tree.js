@@ -4,12 +4,110 @@ const {acts, route, points, edges} = treeData;
 const names = ['Шкода й регенерація', 'Швидкість і дворучна зброя', 'Лють, вогонь та оглушення', 'Броня та опори', 'Підпал і викрадення', 'Захист від вогню', 'Точність, броня й лють'];
 const keys = new Map(route.map((r,i)=>[r.node,i+1]));
 keys.set('50986',0);
-const storageKey = 'passive-tree.route.1.0.1';
-let custom=false, done = 0, saved = true;
-try {
-  const stored = Number(localStorage.getItem(storageKey));
-  if (Number.isInteger(stored) && stored >= 0 && stored <= 124) done = stored;
-} catch { saved = false; }
+const profile = window.OroProfile;
+const progress = n => Number.isInteger(n) && n>=0 && n<=124 ? n : 0;
+let legacy = 0;
+try { legacy = progress(Number(localStorage.getItem('passive-tree.route.1.0.1'))) } catch {}
+let state = profile.get(), done = progress(state.tree.done), saved = state.saved;
+const fields = ['level','quests','extra'];
+const limits = [[1,100],[0,12],[0,3]];
+function scenarioMode(p){
+  const s=p.tree.scenario;
+  if(s==='plan')return 'plan';
+  if(fields.every((key,i)=>Number.isInteger(s?.[key]) && s[key]>=limits[i][0] && s[key]<=limits[i][1]))return 'manual';
+  return 'profile';
+}
+function choicesOf(p){
+  return p.tree.choices && typeof p.tree.choices==='object' ? p.tree.choices : {};
+}
+function publish(patch){
+  const p=profile.get();
+  const tree={...p.tree,...patch};
+  if(patch.scenario && typeof patch.scenario==='object')tree.manual=patch.scenario;
+  const n=progress(tree.done);
+  if(tree.done!=null)tree.done=n;
+  tree.stats=treeContribution(route.slice(0,n),choicesOf({tree})).stats;
+  tree.label='Дерево · '+n+' очок';
+  profile.update({tree});
+}
+const guidance={
+  before:'№1–39 — дворучна зброя й швидкість. №40–69 — оглушення, броня та опори. Без підпалу на №70–72 порівняй №96, 97 і 95 від уже взятих №1 та 43.',
+  transition:'Перед №70 перевір меч, опір, самопошкодження й джерело викрадення від вогню. Якщо викрадення немає, замість №73–75 можна раніше пройти №80–82 від №52 до захисту.',
+  after:'№70–72 залежать від підпалу, люті й самоцвіту. №73–79 та 87–91 перевір із викраденням, №83–86 — із захистом. Далі звір точність і броню. №124 умовний.'
+};
+function showProfile(){
+  const p=state;
+  const {stats,flexible}=treeContribution(route.slice(0,done),choicesOf(p));
+  const gap=p.points-done;
+  const candidates={
+    before:[70,71,72,96,97,95],
+    transition:[73,74,75,80,81,82],
+    after:[83,86,89,91,94,124]
+  };
+  $('swap').replaceChildren(...candidates[p.phase].map(i=>{
+    const button=document.createElement('button');
+    button.textContent='№'+i;
+    button.title=route[i-1].tip;
+    button.onclick=()=>selectNode(i);
+    return button;
+  }));
+  $('actual').textContent=p.name+' · '+acts[p.act-1].name+' · рів. '+p.level+' · '+done+'/'+p.points+' очок'+
+    (gap<0?' · понад бюджет на '+(-gap):' · вільно '+gap);
+  for(const b of document.querySelectorAll('[data-phase]'))b.setAttribute('aria-pressed',b.dataset.phase===p.phase);
+  $('phaseTip').textContent=guidance[p.phase]+' Перегляд актів і замін не змінює маршрут.';
+  const total=k=>{
+    const values=[p.base,p.equipment.stats,p.ascendancy.stats,stats].map(s=>s?.[k]).filter(Number.isFinite);
+    return values.length ? values.reduce((a,b)=>a+b,0) : null;
+  };
+  const need=(k,limit)=>{
+    const value=total(k);
+    return (value??'—')+'/'+limit+(value===null?' (невідомо)':value<limit?' (бракує '+(limit-value)+')':'');
+  };
+  $('requirements').textContent='Оро · рівень '+p.level+'/54 · сила '+need('str',62)+' · спритність '+need('dex',44)+' · часткові суми';
+  const plus=k=>stats[k]===undefined?'—':'+'+stats[k];
+  $('treeTotals').textContent='Сила '+plus('str')+' · Спритність '+plus('dex')+' · Інтелект '+plus('int');
+  $('attackTotals').textContent='Збільшення у відсоткових пунктах · шкода атак '+plus('damagePct')+' · швидкість атак '+plus('speedPct')+' · опір вогню '+plus('fireRes');
+  $('deficit').textContent='Поза деревом для меча потрібно щонайменше '+Math.max(0,62-(stats.str??0))+' сили та '+Math.max(0,44-(stats.dex??0))+' спритності за стандартних вимог.';
+  const choices=choicesOf(p);
+  const assigned=flexible.filter(n=>['str','dex','int'].includes(choices[n.key])).length;
+  $('choiceTitle').textContent='Характеристики +5 · вибрано '+assigned+' з '+flexible.length;
+  const active=document.activeElement?.dataset.choice;
+  $('choices').replaceChildren(...flexible.map(n=>{
+    const label=document.createElement('label');
+    label.textContent='№'+keys.get(n.node);
+    const select=document.createElement('select');
+    select.dataset.choice=n.key;
+    for(const [key,title] of [['','Не вибрано'],['str','Сила'],['dex','Спритність'],['int','Інтелект']]){
+      select.add(new Option(title,key,false,choices[n.key]===key));
+    }
+    select.onchange=()=>publish({choices:{...choicesOf(profile.get()),[n.key]:select.value}});
+    label.append(select);
+    return label;
+  }));
+  if(active)Array.from($('choices').querySelectorAll('select')).find(s=>s.dataset.choice===active)?.focus({preventScroll:true});
+  $('ascName').textContent=p.ascendancy.label||'Ще не вибрано';
+  const nodes=Array.isArray(p.ascendancy.nodes)?p.ascendancy.nodes:[];
+  $('ascNodes').replaceChildren(...nodes.map(n=>{
+    const li=document.createElement('li');
+    li.textContent=[n?.name,n?.id].filter(Boolean).join(' · ');
+    return li;
+  }));
+  $('ascNote').textContent='Внески 03 у вимогах враховано один раз. Додаткові очки вказуй у профілі лише після отримання. Вибір підкласу не змінює .build.';
+  $('legacy').hidden=!(legacy && p.tree.done==null);
+  $('legacy').textContent='Перенести старий прогрес · '+legacy+' очок';
+  $('sync').hidden=!done || JSON.stringify(p.tree.stats)===JSON.stringify(stats);
+}
+function budgetView(){
+  const mode=scenarioMode(state);
+  $('scenarioManual').hidden=mode==='manual' || scenarioMode({tree:{scenario:state.tree.manual}})!=='manual';
+  const a=acts[stage];
+  const source=mode==='manual'?state.tree.scenario:mode==='plan'?{level:a.level,quests:a.bonus/2,extra:0}:state;
+  for(const key of fields){
+    if(document.activeElement!==$(key))$(key).value=source[key];
+  }
+  $('scenarioHint').textContent={manual:'Ручний сценарій',profile:'Поточні дані профілю',plan:'План переглянутого акту'}[mode];
+  calculate();
+}
 let selected = Math.min(done+1,124), stage, mode = 'Act', scale, cx, cy;
 const stageOf = i => i > 123 ? 6 : acts.findIndex(a=>a.end>=i);
 const start = () => (acts[stage-1]?.end || 0)+1;
@@ -133,10 +231,7 @@ function calculate(){
 }
 function render(){
   const a=acts[stage], r=route[selected-1];
-  if(!custom){
-    $('level').value=a.level;
-    $('quests').value=a.bonus/2;
-  }
+  showProfile();
   [...$('acts').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===stage));
   $('theme').textContent=names[stage];
   $('stage').textContent=a.name+' · №'+start()+'–'+a.end+' · план до рівня '+a.level;
@@ -155,7 +250,7 @@ function render(){
   $('count').textContent=done===124?'123 + 1':done+' / 123';
   document.querySelector('progress').value=Math.min(done,123);
   $('status').textContent=!saved?'Прогрес лише в цій вкладці':done===124?'Умовне очко враховано':done===123?'Базовий маршрут завершено':'Наступне очко №'+(done+1)+' · '+acts[stageOf(done+1)].name;
-  renderList();calculate();
+  renderList();budgetView();
 }
 function selectNode(i,center=true){
   selected=i;
@@ -165,8 +260,7 @@ function selectNode(i,center=true){
   if(center)focusNode();else draw();
 }
 function mark(i){
-  done=i;
-  try{localStorage.setItem(storageKey,String(done))}catch{saved=false}
+  publish({done:i});
   selectNode(Math.min(i+1,124));
 }
 acts.forEach((a,i)=>{
@@ -189,7 +283,41 @@ $('next').onclick=()=>selectNode(selected+1);
 $('resume').onclick=()=>selectNode(done+1);
 $('take').onclick=()=>mark(selected<=done?selected-1:selected);
 $('undo').onclick=()=>mark(done-1);
-stage=stageOf(selected);
-$('extra').value=0;
-for(const id of ['level','quests','extra'])$(id).oninput=()=>{custom=true;calculate()};
+function viewAct(){
+  stage=state.act-1;
+  selected=done+1>=start() && done+1<=end()?done+1:start();
+}
+$('legacy').onclick=()=>{if(profile.get().tree.done==null)mark(legacy)};
+$('sync').onclick=()=>publish({});
+for(const b of document.querySelectorAll('[data-phase]'))b.onclick=()=>profile.update({phase:b.dataset.phase});
+for(const id of fields)$(id).oninput=()=>{
+  calculate();
+  if(fields.every(k=>$(k).value && $(k).validity.valid)){
+    publish({scenario:Object.fromEntries(fields.map(k=>[k,Number($(k).value)]))});
+  }
+};
+$('scenarioManual').onclick=()=>publish({scenario:profile.get().tree.manual});
+$('scenarioPlan').onclick=()=>{publish({scenario:'plan'});budgetView()};
+$('scenarioProfile').onclick=()=>{publish({scenario:null});budgetView()};
+function receive(p){
+  const changed=p.act!==state.act;
+  state=p;
+  done=progress(p.tree.done);
+  saved=p.saved;
+  if(changed){viewAct();mode='Act'}
+  render();
+  if(changed)fit();else draw();
+}
+// Перенесений профіль ще не містить внесків. Ініціалізуємо їх до підписки.
+if(done>0 && state.tree.stats==null){
+  publish({});
+  state=profile.get();
+  saved=state.saved;
+}
+viewAct();
+let off=profile.subscribe(receive);
+addEventListener('pagehide',()=>off());
+addEventListener('pageshow',e=>{
+  if(e.persisted){off=profile.subscribe(receive);receive(profile.get())}
+});
 render();fit();
