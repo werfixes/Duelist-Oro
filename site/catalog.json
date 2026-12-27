@@ -1,0 +1,61 @@
+{
+  "modules": [
+    {
+      "id": "passive-tree",
+      "title": "Дерево талантів",
+      "description": "Маршрут за актами, ефекти вузлів і облік очок для Дуэлянт (Duelist).",
+      "order": 1,
+      "version": "1.1",
+      "entry": "index.html",
+      "url": "modules/passive-tree/index.html"
+    },
+    {
+      "id": "mechanics",
+      "title": "Шкода й темп атак",
+      "description": "Порівняння ударів, підпалу та сталого DPS до й після переходу на меч.",
+      "order": 2,
+      "version": "1.0",
+      "entry": "index.html",
+      "url": "modules/mechanics/index.html"
+    },
+    {
+      "id": "ascendancy",
+      "title": "Сходження",
+      "description": "Порівняйте два підкласи, складіть шлях і передайте бонуси в дерево.",
+      "order": 3,
+      "version": "1.0",
+      "entry": "index.html",
+      "url": "modules/ascendancy/index.html"
+    },
+    {
+      "id": "skills",
+      "title": "Здібності",
+      "description": "Маршрут умінь, підтримки й ротації до та після Оро",
+      "order": 4,
+      "version": "1.0",
+      "entry": "index.html",
+      "url": "modules/skills/index.html"
+    },
+    {
+      "id": "equipment",
+      "title": "Екіпірування",
+      "description": "Порівняйте бази за актами, внесіть спорядження й перевірте вимоги меча.",
+      "order": 5,
+      "version": "1.0",
+      "entry": "index.html",
+      "url": "modules/equipment/index.html"
+    },
+    {
+      "id": "defence",
+      "title": "Виживання",
+      "description": "Оціни пік втрат, темп відновлення та готовність до Оро.",
+      "order": 6,
+      "version": "1.0",
+      "entry": "index.html",
+      "url": "modules/defence/index.html"
+    }
+  ],
+  "docs": {
+    "guide": "guide.txt"
+  }
+}

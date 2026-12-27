@@ -1,7 +1,9 @@
 const $ = s => document.querySelector(s);
 const main = $('#main');
+const pagesMode = /\/site\/(?:index\.html)?$/.test(location.pathname);
 let catalog, generation = 0;
 const pages = {
+  guide: ['Як користуватися сайтом','Профіль, послідовність прокачки й перенесення даних між модулями.'],
   concept: ['Концепція','Цілі та критерії оцінювання білда.'],
   'archive-check': ['Архів дерева','Походження даних і перевірка стартового вузла.'],
   mechanics: ['Самопошкодження','Як пов’язані активація вміння та вхідна шкода.'],
@@ -98,7 +100,12 @@ async function show(){
   }
   main.replaceChildren();window.scrollTo(0,0);
   if(mod){
-    const frame=node('iframe');frame.src=mod.url;frame.title=mod.title;main.append(frame);
+    const frame=node('iframe');frame.src=mod.url;frame.title=mod.title;
+    if(pagesMode) frame.addEventListener('load',()=>{
+      for(const a of frame.contentDocument?.querySelectorAll('a[href^="/#/"]') || [])
+        a.href=new URL(a.hash,location.href).href;
+    });
+    main.append(frame);
   }else if(route==='profile'){
     Character.mount(main,catalog.modules);
   }else if(route==='docs'){
@@ -109,11 +116,11 @@ async function show(){
     const article=node('article','','wrap article');
     article.append(link('#/docs','← Усі матеріали'));main.append(article);
     try {
-      const response=await fetch('/docs/'+encodeURIComponent(id));
+      const response=await fetch(pagesMode?catalog.docs[id]:'/docs/'+encodeURIComponent(id));
       if(!response.ok) throw Error();
       const text=await response.text();
       if(ticket===generation) markdown(article,text);
-    }catch{article.append(node('p','Не вдалося прочитати документ. Перевір локальний сервер.'))}
+    }catch{article.append(node('p','Не вдалося прочитати документ. Онови сторінку.'))}
   }else{
     main.append($('#home').content.cloneNode(true));
     const first=catalog.modules[0];
@@ -125,10 +132,10 @@ async function show(){
 }
 async function refresh(){
   try{
-    const r=await fetch('/api/catalog');
+    const r=await fetch(pagesMode?'catalog.json':'/api/catalog');
     if(!r.ok) throw Error();
     const data=await r.json();
-    $('#status').textContent='Локально';$('#status').classList.remove('off');
+    $('#status').textContent=pagesMode?'GitHub Pages':'Локально';$('#status').classList.remove('off');
     if(JSON.stringify(data)===JSON.stringify(catalog))return;
     const old=catalog;
     catalog=data;
@@ -137,7 +144,7 @@ async function refresh(){
     else if(!old || !main.querySelector('iframe') || !data.modules.some(m=>m.url===main.firstElementChild.getAttribute('src'))) show();
   }catch{
     $('#status').textContent='Немає зв’язку';$('#status').classList.add('off');
-    if(!catalog) main.replaceChildren(node('p','Запусти Start-Site.cmd у папці Duelist-Oro. Сторінка підключиться автоматично.','wrap library'));
+    if(!catalog) main.replaceChildren(node('p',pagesMode?'Не вдалося завантажити модулі. Онови сторінку.':'Запусти Start-Site.cmd у папці Duelist-Oro. Сторінка підключиться автоматично.','wrap library'));
   }
 }
 window.addEventListener('hashchange',()=>catalog && show());
@@ -145,4 +152,4 @@ document.addEventListener('click',e=>{if(!e.target.closest('#switcher summary'))
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#switcher').open=false});
 window.addEventListener('blur',()=>{$('#switcher').open=false});
 refresh();
-setInterval(()=>{if(!document.hidden)refresh()},10000);
+if(!pagesMode)setInterval(()=>{if(!document.hidden)refresh()},10000);
