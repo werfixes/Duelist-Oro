@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Виживання · Оро</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="../../assets/profile.js"></script>
+<script defer src="model.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><div><small>06 &nbsp; / &nbsp; PC 1.0.1 · HOTFIX 5</small><h1>Виживання</h1></div>
+<div class="switch"><select id="act" aria-label="Акт профілю"></select>
+<select id="phase" aria-label="Фаза профілю"><option value="before">До Оро</option><option value="transition">Перехід</option><option value="after">Після Оро</option></select></div></header>
+<p id="guide"></p>
+<div class="layout">
+<section>
+<h2>Параметри персонажа</h2>
+<p id="summary"></p>
+<div class="fields" id="inputs"></div>
+<p>Підказки з профілю — часткові суми. Введені значення замінюють їх у всіх актах до очищення. Акт і фаза змінюють спільний профіль.</p>
+<h3>Додаткове відновлення</h3>
+<div class="fields" id="extra"></div>
+<p>Введи виміряний внесок від цілі за секунду. Порожнє поле виключає бонус із прогнозу.</p>
+</section>
+<article>
+<section aria-live="polite">
+<small id="mode"></small>
+<h2 id="status"></h2>
+<div id="gates"></div>
+<p id="advice"></p>
+<div class="metrics" id="metrics"></div>
+<p id="cost"></p>
+</section>
+<section>
+<h2>Стійкий темп</h2>
+<p>Однакова частота й кількість накопичень у кожному сценарії. Без цілі — перевірка втрати бонусів, якщо активація можлива.</p>
+<div class="scroll"><table><thead><tr><th>Умови</th><th>Відн./с</th><th>Баланс/с</th><th>Межа дій/с</th><th>Пауза¹</th></tr></thead><tbody id="scenarios"></tbody></table></div>
+<p>¹ Час повернення втрати однієї дії за сталого відновлення. Відновлення від цілі в паузі може зникнути.</p>
+</section>
+<section>
+<h2>Альтернативи для спорядження</h2>
+<p id="needs"></p>
+<div class="scroll"><table><thead><tr><th>Сценарій</th><th>Пік</th><th>Втрати/с</th><th>Баланс/с</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p>Без бонусів цілі. Порівняй темп і накопичення на тому самому комплекті. Скидання потребує паузи, її тривалість не підтверджена.</p>
+</section>
+</article>
+</div>
+<details open><summary>Межі моделі · Адский шаг (Infernal Step)</summary>
+<p>Одна дія завдає 400 × n до захисту, де n — Жертвенное пламя (Sacrificial Flame) після приросту. Число ударів не множить втрату. Гіпотеза — втрачається лише здоров’я з урахуванням фактичного опору вогню. Броня, щит, сторонні удари, витрати й умовні ефекти не включені.</p>
+<p>Тип події та таймер не виміряні. EN дає 3 / 12 с, RU — 10 / 10 с. Четверта дія може коштувати 1200 або 1600 до захисту. Не випробовуй серію за невідомого запасу. Значення округлено, межа частоти теоретична.</p>
+</details>
+</main></body></html>
