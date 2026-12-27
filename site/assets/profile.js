@@ -25,7 +25,7 @@
     try {
       const text=localStorage.getItem(key);
       if(text)return normalize(JSON.parse(text));
-      const done=Number(localStorage.getItem('oro.route.1.0.1'));
+      const done=Number(localStorage.getItem('passive-tree.route.1.0.1') ?? localStorage.getItem('oro.route.1.0.1'));
       if(Number.isInteger(done) && done>0 && done<=124){
         const i=[22,39,58,69,79,88,124].findIndex(end=>done<=end);
         return normalize({act:i+1,level:[19,32,47,54,60,65,100][i],quests:Math.min(12,2*i+2),tree:{done}});

@@ -84,7 +84,11 @@ async function show(){
   const route=location.hash.slice(2);
   const mod=catalog.modules.find(m=>m.id===route);
   const id=route.startsWith('docs/')?route.slice(5):'';
-  document.title=(mod?.title || (id?docName(id):route==='docs'?'Матеріали':'Огляд'))+' — Duelist Oro';
+  document.title=(mod?.title || (id?docName(id):route==='docs'?'Матеріали':route==='profile'?'Профіль':'Огляд'))+' — Duelist Oro';
+  $('#switcher').open=false;
+  $('#switcher summary').textContent=mod?.title || 'Модулі';
+  $('#switcher').classList.toggle('current',!!mod);
+  $('#quick-dialog').close();
   for(const a of document.querySelectorAll('nav a')){
     if(a.hash==='#/'+route.split('/')[0]) a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
@@ -92,6 +96,8 @@ async function show(){
   main.replaceChildren();window.scrollTo(0,0);
   if(mod){
     const frame=node('iframe');frame.src=mod.url;frame.title=mod.title;main.append(frame);
+  }else if(route==='profile'){
+    Character.mount(main,catalog.modules);
   }else if(route==='docs'){
     const library=node('section','','wrap library'), grid=node('div','','cards');
     library.append(link('#/','← Огляд'),node('h1','Матеріали білда'),grid);
@@ -110,7 +116,8 @@ async function show(){
     const first=catalog.modules[0];
     const a=link(first?'#/'+first.id:'#/docs',first?.title || 'Матеріали білда','primary');
     a.append(node('span','→'));$('#actions').append(a);
-    cards($('.cards'),['build','decisions','todo']);
+    $('#actions').append(link('#/profile','Профіль персонажа','secondary'));
+    Character.cards($('.cards'),catalog.modules);
   }
 }
 async function refresh(){
@@ -123,12 +130,16 @@ async function refresh(){
     const old=catalog;
     catalog=data;
     $('#modules').replaceChildren(...data.modules.map(m=>link('#/'+m.id,m.title)));
-    if(!old || !main.querySelector('iframe') || !data.modules.some(m=>m.url===main.firstElementChild.getAttribute('src'))) show();
+    if(old && location.hash==='#/profile')Character.modules(data.modules);
+    else if(!old || !main.querySelector('iframe') || !data.modules.some(m=>m.url===main.firstElementChild.getAttribute('src'))) show();
   }catch{
     $('#status').textContent='Немає зв’язку';$('#status').classList.add('off');
     if(!catalog) main.replaceChildren(node('p','Запусти Start-Site.cmd у папці Duelist-Oro. Сторінка підключиться автоматично.','wrap library'));
   }
 }
 window.addEventListener('hashchange',()=>catalog && show());
+document.addEventListener('click',e=>{if(!e.target.closest('#switcher summary'))$('#switcher').open=false});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#switcher').open=false});
+window.addEventListener('blur',()=>{$('#switcher').open=false});
 refresh();
 setInterval(()=>{if(!document.hidden)refresh()},10000);
