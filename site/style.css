@@ -1,0 +1,70 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0e1113;--fg:#f5ead8;--gold:#e2b878;--line:#343333;--muted:#b5b0a8;--bar:76px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 "Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+header{height:var(--bar);display:flex;align-items:center;gap:5vw;padding:0 5.6vw;border-bottom:1px solid #b68b4938;background:#0d0f10}
+.brand{font:small-caps 600 24px Georgia,serif;letter-spacing:.04em;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.brand img{width:37px;margin-right:7px}
+.brand span,em,.heading a,.library a,.article a{color:var(--gold)}
+nav{display:flex;align-self:stretch;overflow:auto;gap:clamp(18px,3vw,54px);scrollbar-width:thin}
+nav a{display:grid;place-items:center;white-space:nowrap;color:#c3beb5;font-size:15px;border-bottom:2px solid transparent;padding:2px 0 0}
+nav a[aria-current]{color:var(--gold);border-color:var(--gold);background:linear-gradient(transparent 65%,#d8a0670a)}
+nav a:hover,.heading a:hover,.article a:hover{color:white}
+#modules{display:contents}
+.status{font-size:13px;color:#abbab7;margin-left:auto;white-space:nowrap}
+.status:before{content:"";display:inline-block;width:7px;height:7px;background:#79c8b6;box-shadow:0 0 10px #79c8b650;border-radius:50%;margin:0 9px 2px 0}
+.status.off:before{background:#e98451}
+.wrap{width:min(86vw,1440px);margin:auto}
+.hero{background:linear-gradient(0deg,var(--bg),transparent 19%),linear-gradient(90deg,#08090ae6,transparent 63%),url(assets/duelist.png) 68% 50%/cover;min-height:clamp(425px,35vw,680px);display:flex;align-items:center}
+.hero .wrap{padding:48px 0 65px}
+.eyebrow{font:600 12px "Segoe UI",sans-serif;letter-spacing:.26em;text-transform:uppercase;display:flex;gap:15px;align-items:center;color:var(--gold)}
+.eyebrow:before{content:"";width:42px;height:1px;background:currentColor}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font:normal 32px/1.16 Georgia,serif}
+.hero h1{font-size:clamp(70px,7.8vw,136px);letter-spacing:-.05em;margin:12px 0 15px}
+em{font-style:normal}
+.hero p{color:#dad2c7;font-size:clamp(16px,1.2vw,21px);line-height:1.65}
+#actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.primary{display:inline-flex;gap:28px;justify-content:space-between;align-items:center;padding:13px 24px;background:linear-gradient(120deg,#f5d498,#d2a263);border:1px solid #f4d396;color:#26190e;box-shadow:inset 0 0 0 3px #ad783744;font-weight:600;border-radius:3px}
+.primary:hover{filter:brightness(1.13)}
+.primary span,.heading a span{font:22px Georgia}
+.shelf{padding:28px 0 65px}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:24px}
+.heading a{font-size:14px;white-space:nowrap}
+.heading a span{font-size:16px;margin-left:5px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{padding:24px;position:relative;border:1px solid #453b30;background:linear-gradient(125deg,#221f1b,#151718 80%);border-radius:5px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:#b38953;transform:translateY(-2px)}
+.card svg{stroke:var(--gold);stroke-width:1.35;fill:none;width:32px;height:32px}
+.card:after{content:"↗";position:absolute;top:20px;right:24px;color:var(--gold);font-size:19px}
+.card h3{font-size:23px;margin:13px 0 8px}
+.card p,.library p{color:var(--muted);font-size:15px}
+.library,.article{padding:48px 0 72px}
+.library h1,.article h1{font-size:40px;margin:20px 0 32px}
+.library .cards{margin-bottom:38px}
+.library .card{color:var(--fg)}
+.article{max-width:850px;overflow-wrap:anywhere}
+.article p{margin:14px 0;color:#d3d0ca;line-height:1.75}
+.article h2,.article h3{margin:35px 0 12px;font-size:26px}
+.article a:hover{text-decoration:underline}
+.article .row{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid #423f37;padding:9px;text-align:left}
+th{color:var(--gold)}
+iframe{width:100%;height:calc(100dvh - var(--bar));border:none;display:block}
+@media(max-width:860px){
+header{gap:25px;padding:0 4vw}.brand{font-size:19px}.status{display:none}
+.cards{gap:10px}.card{padding:17px}.card h3{font-size:20px}
+.hero{background-position:62% center}.hero p{max-width:48%}
+}
+@media(max-width:660px){
+:root{--bar:94px}
+header{flex-wrap:wrap;gap:0;padding:0 5vw;justify-content:space-between}
+.brand{height:51px}.brand img{width:28px}.status{display:block;font-size:12px;order:1}
+nav{order:2;width:100%;height:43px;gap:25px}nav a{font-size:14px}
+.wrap{width:90vw}.hero{min-height:480px;align-items:end;background:linear-gradient(0deg,var(--bg) 1%,#0d0e10ed 25%,transparent 75%),url(assets/duelist.png) 81% 0/auto 360px no-repeat}
+.hero .wrap{padding:175px 0 20px}.hero h1{font-size:clamp(48px,13vw,68px)}.hero p{max-width:100%;font-size:15px}#actions{margin-top:18px}
+.heading h2{font-size:23px}.heading a{font-size:13px}.cards{grid-template-columns:1fr}.card svg{width:26px;height:26px}.card h3{margin:5px 0}
+.library,.article{padding:25px 0}.library h1,.article h1{font-size:30px}
+}
