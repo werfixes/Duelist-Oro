@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Екіпірування · Duelist-Oro</title>
+<link rel="stylesheet" href="gear.css">
+<main>
+<header><div><small>05 / СПОРЯДЖЕННЯ · 1.0.1 HF5</small><h1>Майстерня дуелянта</h1></div>
+<div id="profile"></div></header>
+<section class="plan">
+<div class="bar">
+<label>Перегляд плану<select id="act"><option value="">Акт профілю</option></select></label>
+<label>Фаза<select id="phase"><option value="">Фаза профілю</option></select></label>
+<label>Бюджет<select id="tier"><option>Мінімум · знахідки</option><option selected>Ціль · точкові заміни</option><option>Максимум · добір</option></select></label>
+</div>
+<p id="task"></p><p id="gate"></p>
+</section>
+<div class="layout">
+<nav aria-label="Слоти спорядження"></nav>
+<article>
+<h2 id="title"></h2>
+<section class="candidate">
+<small>КАНДИДАТ · ЛИШЕ ПЕРЕГЛЯД</small>
+<h3 id="base"></h3><div id="needs"></div>
+<p id="priority"></p><p id="rune"></p>
+</section>
+<h2>На персонажі</h2>
+<p>Введіть підсумок предмета з рунами один раз. Порожнє поле означає невідоме. У профілі не дублюйте ці внески.</p>
+<form id="editor" novalidate>
+<label>Назва предмета<input id="name" maxlength="100" autocomplete="off"></label>
+<fieldset id="weapon"><legend>Локальні показники зброї з картки</legend><div class="grid"></div></fieldset>
+<fieldset><legend>Безумовні внески</legend><div id="stats" class="grid"></div></fieldset>
+<details><summary>Інші показники й руни</summary><div class="grid" id="more"></div><label>Руни, умови, примітки<input id="note" maxlength="240"></label></details>
+<p id="error" role="alert"></p><button type="submit">Зберегти слот</button>
+<button type="button" id="cancel">Скасувати зміни</button>
+<span id="status" role="status"></span>
+</form>
+</article>
+<aside><small>ВНЕСОК СПОРЯДЖЕННЯ</small><dl id="totals"></dl><p id="dps"></p>
+<p>У профіль ідуть лише збережені значення. Опір показано до обмежень. Броню беріть із заголовка речі. Швидкість і шкода у % — лише загальні збільшення атак.</p>
+<details><summary>Як читати план</summary><p>Акти задають орієнтири наприкінці етапу. До потрібного рівня залишайте попередню базу. Максимум — орієнтир добору в межах бюджету. Ціни та сумісність усіх афіксів не підтверджено.</p><p>Джерело — PoE2DB RU/EN, 27.12.2026. Звіт 05-02 у build/equipment/plan.md. Механіку в клієнті ще перевіряємо.</p></details>
+</aside>
+</div></main>
+<script src="../../assets/profile.js"></script>
+<script src="gear.js"></script>
+</html>
