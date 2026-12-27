@@ -130,10 +130,15 @@ window.Character=(()=>{
     }
     const req=select('#requirements');
     req.replaceChildren(el('h3','','Жертва Оро (Oro’s Sacrifice)'));
-    for(const [label,val,min] of [['Рівень',p.level,54],['Сила',p.totals.str,62],['Спритність',p.totals.dex,44]]){
+    const available = key => {
+      const bonus=p.equipment.slots?.weapon?.[key];
+      const total=p.totals[key];
+      return total!=null && Number.isFinite(bonus) ? total-bonus : total;
+    };
+    for(const [label,val,min] of [['Рівень',p.level,54],['Сила',available('str'),62],['Спритність',available('dex'),44]]){
       req.append(el('span',val==null?'unknown':val>=min?'met':'warn',label+'  '+fmt(val)+' / '+min));
     }
-    req.append(el('p','sub','Перед переходом звір фактичні параметри в грі, опір вогню й відновлення. Фаза білда вибирається вручну.'));
+    req.append(el('p','sub','Тут сила й спритність показані без поточної зброї. Перед переходом звір параметри в грі, опір вогню й відновлення. Фазу вибирай вручну.'));
   }
   controls(select('#quick-fields'));
   select('.quick').onclick=()=>{sync(profile.get(),true);dialog.showModal()};
