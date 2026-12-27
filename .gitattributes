@@ -1,0 +1,4 @@
+* text=auto eol=lf
+archive/duel/** -text
+*.docx binary
+archive/duel/** -whitespace
