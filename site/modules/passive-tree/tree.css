@@ -82,3 +82,18 @@ small{letter-spacing:1px;font-size:10px}
 .step{padding:12px}
 .sky{height:385px}
 }
+
+.profile{padding:14px 18px;border:1px solid var(--line);border-radius:10px;background:var(--panel);margin-bottom:16px}
+.wrap,.phases{display:flex;flex-wrap:wrap;gap:6px}
+.profile p,#requirements,#ascNote,#ascNodes{font-size:14px;color:#c3cfcc;overflow-wrap:anywhere}
+.profile a,.profile button,#contributions a,.budget button{font-size:13px}
+.profile button{margin-top:4px}
+#choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:12px 0}
+#choices label{display:grid;gap:4px}
+#choices select{background:#101416;color:var(--mint);border:1px solid var(--line);padding:6px;font:inherit}
+#ascName,.profile strong{overflow-wrap:anywhere}
+#ascNodes{padding-left:24px}
+#contributions{scroll-margin:10px}
+@media(max-width:560px){.profile{padding:10px}.profile button{padding:6px 8px}}
+#swap{margin-bottom:10px;flex-wrap:wrap}
+#swap button{padding:3px 9px;color:var(--gold)}
