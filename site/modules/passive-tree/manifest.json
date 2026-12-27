@@ -1,0 +1,8 @@
+{
+  "id": "passive-tree",
+  "title": "Дерево талантів",
+  "description": "Маршрут за актами, ефекти вузлів і облік очок для Дуэлянт (Duelist).",
+  "order": 1,
+  "version": "1.0",
+  "entry": "index.html"
+}

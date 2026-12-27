@@ -1,0 +1,95 @@
+[
+  {
+    "name": "Акт I",
+    "level": 19,
+    "end": 22,
+    "bonus": 4,
+    "note": "Охотничьи угодья (Hunting Grounds) — переможи The Crowbell (RU не звірено), +2. Потерянная лютня (The Lost Lute) — поверни лютню, +2. Використай обидві книги.",
+    "sources": [
+      "https://poe2db.tw/us/Quest",
+      "https://poe2db.tw/ru/Quest",
+      "https://poe2db.tw/ru/Weapon_Set_Passive_Skill_Points",
+      "https://poe2fun.com/guides/poe2-24-weapon-set-skill-points-1-0"
+    ]
+  },
+  {
+    "name": "Акт II",
+    "level": 32,
+    "end": 39,
+    "bonus": 8,
+    "note": "Кет (Keth) — переможи Kabala, Constrictor Queen (RU не звірено), +2. Дань традиции (Tradition’s Toll) — передай Прощальное письмо (Final Letter), +2. Використай книги.",
+    "sources": [
+      "https://poe2db.tw/us/Quest",
+      "https://poe2db.tw/ru/Quest",
+      "https://poe2db.tw/ru/Weapon_Set_Passive_Skill_Points",
+      "https://poe2fun.com/guides/poe2-24-weapon-set-skill-points-1-0"
+    ]
+  },
+  {
+    "name": "Акт III",
+    "level": 47,
+    "end": 58,
+    "bonus": 12,
+    "note": "Развалины в джунглях (Jungle Ruins) — переможи Mighty Silverfist (RU не звірено) й прочитай книгу, +2. Аггорат (Aggorat) — поклади Жертвенное сердце (Sacrificial Heart) на вівтар і заверши жертву, +2.",
+    "sources": [
+      "https://poe2db.tw/us/Quest",
+      "https://poe2db.tw/ru/Quest",
+      "https://poe2db.tw/ru/Weapon_Set_Passive_Skill_Points",
+      "https://poe2fun.com/guides/poe2-24-weapon-set-skill-points-1-0"
+    ]
+  },
+  {
+    "name": "Акт IV",
+    "level": 54,
+    "end": 69,
+    "bonus": 16,
+    "note": "Тёмные туманы (Dark Mists) — використай Окутанный туманом том (Mist-shrouded Tome), +2. Испытание предков (Trial of the Ancestors) — застосуй Татуировка Хинекоры (Tattoo of Hinekora), +2.",
+    "sources": [
+      "https://poe2db.tw/us/Quest",
+      "https://poe2db.tw/ru/Quest",
+      "https://poe2db.tw/ru/Weapon_Set_Passive_Skill_Points",
+      "https://poe2fun.com/guides/poe2-24-weapon-set-skill-points-1-0"
+    ]
+  },
+  {
+    "name": "Акт V",
+    "level": 60,
+    "end": 79,
+    "bonus": 20,
+    "note": "Дорогая Вероника (Dear Veronica) — Великая арена (The Grand Arena), +2. Удовольствие и боль (Pleasure and Pain) — Притон удовольствий (Den of Pleasure), +2 за книгу з боса. Обидві зони побічні. №70 не означає готовності до зміни меча.",
+    "sources": [
+      "https://poe2db.tw/us/Quest",
+      "https://poe2db.tw/ru/Quest",
+      "https://poe2db.tw/ru/Weapon_Set_Passive_Skill_Points",
+      "https://poe2fun.com/guides/poe2-24-weapon-set-skill-points-1-0"
+    ]
+  },
+  {
+    "name": "Акт VI",
+    "level": 65,
+    "end": 88,
+    "bonus": 24,
+    "note": "Сон Орианы (Oriana’s Dream) — книга після перемоги над босом, +2. Після перемоги над Зверь (The Beast) поговори з Дориани (Doryani) й використай книгу, +2. Перевір, чи отримано всі 24.",
+    "sources": [
+      "https://poe2db.tw/us/Quest",
+      "https://poe2db.tw/ru/Quest",
+      "https://poe2db.tw/ru/Weapon_Set_Passive_Skill_Points",
+      "https://poe2fun.com/guides/poe2-24-weapon-set-skill-points-1-0"
+    ]
+  },
+  {
+    "name": "Ендгейм",
+    "level": 100,
+    "end": 123,
+    "bonus": 24,
+    "note": "На рівні 100 маємо 99 за рівні й 24 за кампанію. №124 лише за додаткове очко. Можливі джерела по +1 — Дар Олроту (Olroth’s Boon), Место избранных (Site of the Chosen) у відповідній лізі або вузол підкласу 34463. Доступність у твоєму режимі не перевірено.",
+    "sources": [
+      "https://poe2db.tw/us/Quest",
+      "https://poe2db.tw/ru/Quest",
+      "https://poe2db.tw/ru/Weapon_Set_Passive_Skill_Points",
+      "https://mgn.gg/poe2/passive-points-calculator",
+      "https://www.poe2wiki.net/wiki/Passive_Skill_Tree",
+      "https://github.com/grindinggear/poe2-skilltree-export/commit/1a72b08b75823aae3110523a81f164a99511e7e7"
+    ]
+  }
+]
