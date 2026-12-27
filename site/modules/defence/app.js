@@ -64,6 +64,12 @@ function render(p) {
     if (field.valueAsNumber !== manual && (field.value || manual != null || field.validity.badInput)) field.value = manual ?? '';
     field.placeholder = base == null ? 'Введи' : fmt(base)+' · профіль';
   }
+  // Лише пара 0/0 від 02 позначає звичайну атаку. Ручне n залишається в межах 1–10.
+  const normal = fallback.stacks === 0 && fallback.rate === 0 && x.rate === 0 && x.stacks == null;
+  if (normal) {
+    x.stacks = 0;
+    el('stacks').placeholder = '0 · профіль';
+  }
   el('act').value = p.act;
   el('phase').value = p.phase;
   put('guide',tips[p.act-1] + ' ' + ({
@@ -83,13 +89,15 @@ function render(p) {
   }
   const a = estimate(x);
   const missing = specs.slice(0,8).filter(([k])=>x[k]==null).map(([,title])=>title.toLowerCase());
-  const status = gates.some(([,v,m])=>v!=null && v<m) ? 'Бракує вимог меча' :
+  const status = normal ? 'Звичайна атака · самопошкодження від кроку 0' :
+    gates.some(([,v,m])=>v!=null && v<m) ? 'Бракує вимог меча' :
     a.margin != null && a.margin<=0 ? 'Пік вичерпує запас' :
     a.net != null && a.net<0 ? 'Без цілі баланс від’ємний' :
     missing.length ? 'Потрібні дані' : !x.rate ? 'Темп не перевірено' :
     'Умови моделі виконано';
   put('status',status);
-  put('advice',(missing.length ? 'Уточни '+missing.join(', ')+'. ' : '')+
+  put('advice',normal ? 'Вимоги вище стосуються меча. Для прогнозу переходу передай варіант Оро з механік або введи полум’я й темп.' :
+    (missing.length ? 'Уточни '+missing.join(', ')+'. ' : '')+
     'Перевір наявність меча та дані після заміни. Резерв задай явно, навіть якщо це 0.');
   el('metrics').replaceChildren();
   for(const [title,value] of [['Пік за дію',a.peak],['Втрати/с',a.loss],['Понад резерв',a.margin]]) {
@@ -99,7 +107,8 @@ function render(p) {
     el('metrics').append(box);
   }
   const burst = x.resist == null ? null : 24 * (100-x.resist);
-  put('cost','До захисту за дію '+fmt(a.raw)+' · перші три з нуля без скидання й відновлення — 2400 до захисту, '+fmt(burst)+' після. '+
+  put('cost',normal ? 'Відновлення після кроку не потрібне. Межа активацій не застосовується.' :
+    'До захисту за дію '+fmt(a.raw)+' · перші три з нуля без скидання й відновлення — 2400 до захисту, '+fmt(burst)+' після. '+
     (x.stacks>3?'Понад 3 — лише альтернативна гіпотеза.':''));
   el('scenarios').replaceChildren();
   for(const [title,bonus] of [['Бос',x.boss],['Група',x.pack],['Без цілі',0]]) {
