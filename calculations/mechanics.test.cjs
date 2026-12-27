@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict');
+const estimate=require('../site/modules/mechanics/model.js');
+const base={lo:80,hi:120,skill:1,fire:100,inc:0,more:1,crit:0,bonus:100,
+  pen:0,uses:2,hits:3,seed:100,uptime:50,aps:2,speed:25,factor:.5};
+const calc=(patch={},r=30)=>estimate({...base,...patch},r);
+assert.equal(calc().rate,1.25);
+assert.equal(calc().direct,420);
+assert.equal(calc().burn,7);
+assert.equal(calc({pen:40}).total,607);
+assert.equal(calc({pen:40},-20).hit,120);
+assert.equal(calc({crit:100}).direct,840);
+assert.equal(calc({fire:0,loss:20},null).total,480);
+assert.equal(calc({fire:50,loss:20}).hit,75);
+assert.equal(calc({uses:null}).direct,undefined);
+assert.equal(calc({hits:0,uptime:0}).total,0);
+assert.equal(calc({uptime:null}).total,undefined);
+assert.equal(calc({oro:true,n:null}).hit,undefined);
+assert.equal(calc({oro:true,n:4}).self,1600);
+assert.ok(Math.abs(calc({oro:true,n:2}).raw-161.2)<1e-8);
+assert.ok(calc({lo:130}).error);
+console.log('02 · 15 перевірок пройдено');

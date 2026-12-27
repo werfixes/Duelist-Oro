@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8"><title>Тест модуля 02</title>
+<p id="result">Очікування</p>
+<script src="../../assets/profile.js"></script>
+<script>
+// Використовуємо реальне читання профілю. Запис перехоплюємо лише в тестовій сторінці.
+const profile=window.OroProfile;
+let patch;
+window.OroProfile={...profile,update(value){patch=value}};
+function run(frame) {
+  const doc=frame.contentDocument;
+  const field=id=>doc.getElementById(id);
+  const change=(id,value)=>{
+    field(id).value=value;
+    field(id).dispatchEvent(new Event('input',{bubbles:true}));
+  };
+  const check=(ok,name)=>{if(!ok)throw Error(name)};
+  const result=document.getElementById('result');
+  try{
+    check(field('act').options.length===7,'Етапи');
+    field('demo').click();
+    const value=()=>field('a').querySelector('strong').textContent;
+    const first=value();
+    check(first!=='—' && field('delta').textContent.includes('Б − А'),'Приклад');
+    change('a-uses',1);
+    check(value()!==first,'Частота');
+    change('a-hits',0);
+    check(value()==='35','Підпал');
+    change('a-n',4);
+    doc.querySelector('article button').click();
+    check(patch.mechanics.stacks===4 && patch.mechanics.usesPerSecond===1 &&
+      Object.keys(patch).length===1,'Передача');
+    change('a-uses',-2);
+    check(doc.querySelector('article button').disabled && value()==='—','Перевірка меж');
+    change('target','Група');
+    check(field('tip').textContent.includes('Група'),'Група');
+    check(doc.documentElement.scrollWidth<=frame.clientWidth,'Ширина');
+    result.textContent='OK 02 · '+frame.clientWidth+' · '+first;
+  }catch(e){result.textContent='Помилка · '+e.message}
+}
+</script>
+<iframe style="width:95%;height:670px" src="index.html" onload="run(this)"></iframe>
+</html>
