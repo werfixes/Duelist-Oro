@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дерево талантів · Duelist-Oro</title>
+<link rel="stylesheet" href="tree.css">
+<script defer src="data.js"></script>
+<script defer src="../../assets/profile.js"></script>
+<script defer src="contribution.js"></script>
+<script defer src="tree.js"></script>
+</head>
+<body>
+<header>
+  <svg class="crest" viewBox="0 0 64 72" fill="none" stroke="currentColor" aria-hidden="true">
+    <path d="M32 1 60 28 32 70 4 28Z M32 8 53 29 32 62 11 29Z"/>
+    <path d="m32 12 4 11-2 20-2 8-2-8-2-20Z M21 41l11 4 11-4M32 44v12" stroke-width="2"/>
+    <circle cx="32" cy="34" r="21" stroke-dasharray="2 4"/>
+  </svg>
+  <div><small>Дуэлянт (Duelist) · PC 1.0.1</small><h1>Дерево талантів</h1></div>
+  <a class="download" href="Duelist-Oro.build" download>↓ Завантажити .build</a>
+</header>
+<section class="profile">
+  <div class="row wrap">
+    <strong id="actual"></strong>
+    <div class="phases" aria-label="Фаза профілю">
+      <button data-phase="before">До Оро</button><button data-phase="transition">Перехід</button><button data-phase="after">Після Оро</button>
+    </div>
+  </div>
+  <p id="phaseTip"></p>
+  <div class="phases" id="swap" aria-label="Перегляд контрольних вузлів"></div>
+  <div class="row wrap"><span id="requirements"></span><a href="#contributions">Внески та вибір +5 ↓</a></div>
+  <button hidden id="legacy"></button>
+  <button hidden id="sync">Оновити внески в профілі</button>
+</section>
+<nav id="acts" aria-label="Етапи маршруту"></nav>
+<main>
+  <section class="map">
+    <div class="mapTitle"><div><small id="stage"></small><h2 id="theme"></h2></div>
+      <button id="fit" title="Показати весь маршрут">Весь шлях</button>
+    </div>
+    <div class="sky">
+      <svg id="chart" aria-label="Маршрут за координатами GGG. Вибір вузлів також доступний у списку." role="img"></svg>
+      <div class="controls"><button id="plus" aria-label="Наблизити">+</button><button id="minus" aria-label="Віддалити">−</button><button id="center" title="До вибраного вузла" aria-label="До вибраного вузла">◎</button></div>
+      <div class="legend"><span>● Взято</span><span>● План</span><span>○ Далі</span></div>
+    </div>
+    <article>
+      <small id="meta"></small>
+      <h2 id="selected"></h2>
+      <p id="tip"></p>
+      <details id="raw"><summary>Оригінал GGG та ID</summary><div id="stats"></div></details>
+      <div class="actions"><button id="prev" aria-label="Попередній вузол">←</button><button id="take"></button><button id="next" aria-label="Наступний вузол">→</button></div>
+    </article>
+  </section>
+  <aside>
+    <div class="progress">
+      <div class="row"><h2>Порядок витрати</h2><strong id="count"></strong></div>
+      <progress max="123" value="0" aria-label="Взято за маршрутом"></progress>
+      <div class="row"><button id="resume">До наступного</button><button id="undo">Скасувати очко</button></div>
+      <span id="status" role="status"></span>
+    </div>
+    <div class="row filters"><button id="listAct" aria-pressed="true">Цей етап</button><button id="listTaken" aria-pressed="false">Взяті</button><button id="listAll" aria-pressed="false">Усі</button></div>
+    <div id="list" aria-label="Очки й ефекти"></div>
+  </aside>
+</main>
+<section class="budget" id="contributions">
+  <div>
+    <small>Внесок узятих вузлів</small><h2 id="treeTotals"></h2>
+    <p id="attackTotals"></p><p id="deficit"></p>
+    <details><summary id="choiceTitle"></summary><div id="choices"></div></details>
+    <p>Зараховано лише вибрані характеристики й безумовні ефекти. Перевір спорядження без бонусів самого меча. Рівень і характеристики не гарантують безпечного переходу.</p>
+  </div>
+  <div>
+    <small>Сходження · 03</small><h2 id="ascName"></h2>
+    <ol id="ascNodes"></ol>
+    <p id="ascNote"></p>
+    <a href="../../#/ascendancy" target="_top">Відкрити сходження ↗</a>
+  </div>
+</section>
+<section class="budget">
+  <div>
+    <small>План на кінець етапу</small>
+    <h2 id="budget"></h2><p id="rewards"></p>
+    <div id="sources"></div>
+  </div>
+  <div>
+    <small>Окремий розрахунок бюджету</small>
+    <div class="fields"><label>Рівень<input id="level" type="number" min="1" max="100"></label><label>Нагороди з 12<input id="quests" type="number" min="0" max="12"></label><label>Додаткові очки<input id="extra" type="number" min="0" max="3"></label></div>
+    <output id="result"></output>
+    <p id="scenarioHint"></p>
+    <button hidden id="scenarioManual">Мої значення</button> <button id="scenarioProfile">З профілю</button> <button id="scenarioPlan">За планом</button>
+    <p>Ручні значення зберігаються лише для цього розрахунку. Фактичний бюджет задає профіль.</p>
+  </div>
+</section>
+<footer>
+  <details><summary>Як грати за планом і що ще перевірити</summary>
+  <p>Рівні етапів обчислено з архівних меж за повного збору нагород. Це орієнтири. Іди за номерами в міру отримання очок. Вибери вузол, щоб побачити попередника й повний текст. Кнопка позначення враховує всі попередні кроки. Прогрес зберігається в цьому браузері за поточною адресою.</p>
+  <p>Мапа показує маршрут і сусідні вузли за координатами експорту, з прямими лініями між ними. Перетягуй тло, змінюй масштаб кнопками або колесом. Позначення «+» у поясненнях збільшень означає increased, а не окремий множник. Умови дії перевіряй в оригіналі GGG.</p>
+  <p>До №70 звір вимоги Жертва Оро (Oro’s Sacrifice) — рівень 54, сила 62 і спритність 44. Окремо перевір захист та відновлення. Вузли на обсяг викрадення самі не дають джерела викрадення від вогню. Сходження з профілю не змінює файл імпорту. №124 умовний, у файлі для гри його немає.</p>
+  <p>Збережи .build у папку BuildPlanner гри, вибери план у дереві. Імпорт у клієнті ще не перевірено. Звірка джерел — 27.12.2026.</p>
+  <a href="https://github.com/grindinggear/poe2-skilltree-export/commit/1a72b08b75823aae3110523a81f164a99511e7e7" target="_blank" rel="noopener">Експорт GGG</a> · <a href="https://www.pathofexile.com/developer/docs/game#buildplanner" target="_blank" rel="noopener">Формат .build</a>
+  </details>
+</footer>
+</body></html>

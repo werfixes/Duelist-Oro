@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Duelist Oro</title>
+<link rel="icon" href="assets/crest.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="assets/character.css">
+<script defer src="assets/profile.js"></script>
+<script defer src="assets/character.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+<a class="brand" href="#/" aria-label="Duelist Oro, головна"><img src="assets/crest.svg" alt="">Duelist <span>Oro</span></a>
+<nav aria-label="Розділи"><a href="#/">Огляд</a><a href="#/profile">Профіль</a><details id="switcher"><summary>Модулі</summary><span id="modules"></span></details><a href="#/docs">Матеріали</a></nav>
+<span class="status" role="status" id="status">Підключення</span>
+<button class="quick" aria-label="Швидка зміна профілю" aria-haspopup="dialog"></button>
+</header>
+<dialog id="quick-dialog"><div class="heading"><h2>Персонаж</h2><button class="close" aria-label="Закрити">×</button></div><div id="quick-fields"></div><a href="#/profile">Відкрити повний профіль →</a></dialog>
+<main id="main"></main>
+<template id="home">
+<section class="hero">
+<div class="wrap">
+<div class="eyebrow">Path of Exile 2</div>
+<h1>Duelist <em>Oro</em></h1>
+<p>Дворучний меч і вогняна шкода.<br>Основне вміння — Адский шаг (Infernal Step).</p>
+<div id="actions"></div>
+</div>
+</section>
+<section class="wrap shelf">
+<div class="heading"><h2>Модулі білда</h2><a href="#/docs">Матеріали <span>↗</span></a></div>
+<div class="cards"></div>
+</section>
+</template>
+<noscript>Для роботи сайту увімкни JavaScript у браузері.</noscript>
+</body>
+</html>

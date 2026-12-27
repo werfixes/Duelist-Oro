@@ -1,0 +1,36 @@
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top right,#1c302d,transparent 55%),#101416;color:#eee8db;font:15px/1.45 "Segoe UI",sans-serif}
+main{max-width:1240px;margin:auto;padding:clamp(12px,3vw,36px)}
+header,.switch,#gates{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;margin:0}
+h1{font-size:clamp(32px,4vw,46px)}
+h2{font-size:23px;margin-bottom:10px}
+h3{font-size:19px;margin:20px 0 10px}
+small,summary,h3{color:#e2b878}
+small{letter-spacing:1.6px}
+p{color:#bcc7c6;font-size:14px;margin:10px 0 14px}
+#guide{border-left:3px solid #79c8b6;padding-left:12px;margin-bottom:22px;color:#e1e8e7}
+.layout{display:grid;grid-template-columns:minmax(300px,34fr) minmax(0,66fr);gap:16px;align-items:start}
+section,details{background:#161e20;border:1px solid #354342;border-radius:12px;padding:clamp(14px,2vw,24px);min-width:0}
+article section+section,details{margin-top:16px}
+article section:first-child{background:linear-gradient(112deg,#1d3331,#172122);border-color:#43645b}
+.fields,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+label{display:flex;flex-direction:column;justify-content:space-between;gap:5px;font-size:14px}
+input,select{min-width:0;background:#101416;color:#fff4dd;border:1px solid #51615f;border-radius:6px;font:inherit;padding:9px}
+input:focus,select:focus{outline:2px solid #79c8b6}
+input::placeholder{color:#97ada9}
+input:invalid{border-color:#ec927a}
+#gates{justify-content:start}
+#gates span{background:#10141699;border-radius:6px;padding:5px 9px}
+.metrics{grid-template-columns:repeat(3,1fr);border-top:1px solid #405552;padding-top:14px;color:#c5cfce;font-size:13px}
+strong{display:block;font:28px Georgia;color:#e2b878}
+.good{color:#79c8b6}.bad{color:#ffad95}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:9px 6px;border-bottom:1px solid #344142}
+th{color:#e2b878;font-weight:500;font-size:13px}
+th:first-child,td:first-child{text-align:left}
+summary{cursor:pointer}
+p:last-child{margin-bottom:0}
+@media(max-width:790px){.layout{display:block}article{margin-top:16px}.metrics{gap:6px}strong{font-size:21px}td,th{font-size:12px;padding:8px 4px}}
+.invalid section:not(:first-child),.invalid section:first-child>*:not(h2){display:none}

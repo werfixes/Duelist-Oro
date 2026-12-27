@@ -1,0 +1,8 @@
+{
+  "id": "defence",
+  "title": "Виживання",
+  "description": "Оціни пік втрат, темп відновлення та готовність до Оро.",
+  "order": 6,
+  "version": "1.0",
+  "entry": "index.html"
+}

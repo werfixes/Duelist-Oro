@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="uk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сходження · Дуэлянт (Duelist)</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<small>03　 /　 ДУЭЛЯНТ (DUELIST)　 •　 GGG 1.0.1</small>
+<h1>Сходження</h1>
+<div class="row"><label>Перегляд <select id="act"></select></label>
+<label>Фаза <select id="phase"><option value="before">До Оро</option><option value="transition">Перехід</option><option value="after">Після Оро</option></select></label>
+<label>Бюджет сходження <select id="budget"></select></label><button id="sync">З профілю</button></div>
+<p id="guide"></p><p id="check"></p>
+<div class="pair" id="cards"></div>
+<div class="layout">
+<section>
+<div class="row"><h2>Дерево вибору</h2><button id="sample">Приклад за бюджетом</button><button id="empty">Очистити план</button></div>
+<p>Оберіть вузол, щоб побачити умови. Кожен крок коштує 1 очко. Лінії читаються зліва направо. Подвійний шлях веде до одного вузла.</p>
+<div id="tree"></div>
+</section>
+<aside>
+<small id="count"></small><h2 id="name"></h2><p id="text" lang="en"></p>
+<select id="variant" aria-label="Варіант вузла"></select><p id="effect"></p>
+<p id="need"></p>
+<div class="row"><button id="add">Додати</button><button id="undo">Назад на крок</button></div>
+<h2>Порядок вкладення</h2><ol id="list"></ol><p id="sum"></p>
+<button id="save">Передати у профіль</button>
+<button id="clear">Без сходження</button>
+<p id="status" role="status"></p>
+</aside></div>
+<details><summary>Джерела й межі плану</summary>
+<p>Експорт GGG 1.0.1 · 1a72b08 · 27.12.2026. Умови й описи англійською з даних GGG, локалізацію назв умінь усередині описів не звірено. Докази та ID — build/ascendancy/comparison.md.</p>
+<p>Бюджет задайте за фактичними нагородами випробувань. Набори зброї моделюємо тільки для активного комплекту. Варіанти вузлів входять у ціну кроку за моделлю. Перевірте в клієнті. Умовні ефекти не додаються до сум. «Без сходження» прибирає з профілю вибір і бонуси.</p></details>
+</main>
+<script src="../../assets/profile.js"></script><script src="data.js"></script><script src="app.js"></script>
+</html>

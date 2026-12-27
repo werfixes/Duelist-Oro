@@ -1,0 +1,19 @@
+exclude:
+  - AGENTS.md
+  - BUILD.md
+  - CHANGELOG.md
+  - DECISIONS.md
+  - README.md
+  - TODO.md
+  - Start-Site.cmd
+  - archive
+  - build
+  - calculations
+  - prompts
+  - reports
+  - research
+  - scripts
+  - tests
+  - site/README.md
+  - site/PROFILE.md
+  - site/modules/mechanics/check.html
