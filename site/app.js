@@ -32,7 +32,7 @@ function cards(container,ids) {
   for(const id of ids){
     if(!catalog.docs[id]) continue;
     const word=id.endsWith('.docx');
-    const a=link(word?'/docs/'+id:'#/docs/'+id,null,'card');
+    const a=link((word?'/docs/':'#/docs/')+encodeURIComponent(id),null,'card');
     if(word) a.download=id;
     const path=pages[id]?.[2] || 'M6 2h13l7 7v21H6ZM19 2v8h7M11 16h10m-10 6h10';
     a.innerHTML='<svg aria-hidden="true" viewBox="0 0 32 32"><path d="'+path+'"/></svg>';
@@ -46,7 +46,7 @@ function inline(parent,text){
   for(const m of text.matchAll(pattern)){
     parent.append(text.slice(pos,m.index));
     if(m[2]){
-      const source=catalog.docs[location.hash.slice(7)] || '';
+      const source=catalog.docs[decodeURIComponent(location.hash.slice(7))] || '';
       const target=new URL(m[2],location.origin+'/'+source);
       const local=Object.keys(catalog.docs).find(k=>target.origin===location.origin && '/'+catalog.docs[k]===target.pathname);
       if(/^https:\/\//.test(m[2])){
@@ -83,7 +83,10 @@ async function show(){
   const ticket=++generation;
   const route=location.hash.slice(2);
   const mod=catalog.modules.find(m=>m.id===route);
-  const id=route.startsWith('docs/')?route.slice(5):'';
+  let id='';
+  if(route.startsWith('docs/')){
+    try{id=decodeURIComponent(route.slice(5))}catch{id=''}
+  }
   document.title=(mod?.title || (id?docName(id):route==='docs'?'Матеріали':route==='profile'?'Профіль':'Огляд'))+' — Duelist Oro';
   $('#switcher').open=false;
   $('#switcher summary').textContent=mod?.title || 'Модулі';

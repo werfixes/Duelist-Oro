@@ -81,7 +81,7 @@ window.Character=(()=>{
       <h1>Профіль персонажа</h1><div id="saveNote"></div></div>
       <div class="charGrid"><section class="panel"><h2>Прогрес</h2><div id="fields"></div>
       <p class="sub">План підставить рівень і нагороди до кінця акту. Вибрані таланти залишаться без змін.</p></section>
-      <section class="panel"><h2>Мій білд</h2><div id="loadout"></div></section></div>
+      <section class="panel"><h2>Мій білд</h2><div id="loadout"></div><p class="sub" id="loadoutNote"></p></section></div>
       <section class="panel stats"><h2>Характеристики</h2>
       <p class="sub">У «Базу» введи лише значення без внесків трьох сусідніх стовпців. Прочерк означає брак даних. Сума враховує тільки відомі доданки, без умовних ефектів і множників.</p>
       <div class="tableWrap"><table><thead><tr><th>Параметр</th><th>База</th><th>Дерево</th><th>Сходження</th><th>Спорядження</th><th>Сума</th></tr></thead><tbody></tbody></table></div>
@@ -118,6 +118,12 @@ window.Character=(()=>{
       const k=a.dataset.part;
       a.querySelector('strong').textContent=k==='tree'?done+' / '+p.points:p[k]?.label||'Налаштувати';
     }
+    const notes=[];
+    if(p.skills.planAct && (p.skills.planAct!==p.act||p.skills.planPhase!==p.phase))
+      notes.push('Здібності збережено для іншого етапу. Перевір вибір у модулі.');
+    if(p.phase==='after' && p.level<54)notes.push('До рівня 54 меч недоступний за базовими вимогами.');
+    if(done && !p.tree.stats)notes.push('Відкрий дерево, щоб звірити бонуси старого маршруту.');
+    select('#loadoutNote').textContent=notes.join(' ');
     for(const row of document.querySelectorAll('[data-stat]')){
       const k=row.dataset.stat;
       [p.tree.stats,p.ascendancy.stats,p.equipment.stats,p.totals].forEach((s,i)=>row.cells[2+i].textContent=fmt(s?.[k]));
